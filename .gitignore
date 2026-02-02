@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+media
+
+# Environnement Virtuel (Nomme le dossier de ton env ici, souvent venv ou env)
+venv/
+env/
+.env
+
+# PyCharm / VSCode
+.idea/
+.vscode/

@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MPP 2027{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'core:index' %}">
+                <div class="logo-container">
+                    <img src="{% static 'img/mon_logo.png' %}" alt="MPP" class="nav-logo-img">
+                </div>
+            </a>
+
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <div class="navbar-links" id="navbar-links">
+                <a href="{% url 'core:index' %}" class="nav-link">Accueil</a>
+                <a href="{% url 'simulateur:retraite' %}" class="nav-link">Retraites</a>
+                <a href="{% url 'simulateur:pouvoir_achat' %}" class="nav-link">Pouvoir d'Achat</a>
+                <a href="{% static 'programme/manifeste_complet.pdf' %}" target="_blank" class="nav-btn-action">
+                    <i class="fas fa-download"></i> Le Manifeste (pdf)
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+
+            <div class="footer-links">
+                <a href="mailto:julien.mpp2027@gmail.com">Contact</a>
+                <span class="separator-dot">&bull;</span>
+                <a href="{% static 'programme/manifeste_complet.pdf' %}" target="_blank" style="color: var(--rouge-marianne); font-weight: bold;">
+                    <i class="fas fa-file-pdf"></i> Programme Complet (PDF)
+                </a>
+            </div>
+
+            <div class="footer-socials">
+                <a href="https://x.com/mpp2027" target="_blank" title="X (Twitter)">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+                <a href="#" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://github.com/julienmpp2027" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+
+            <div style="font-size: 0.8em; opacity: 0.5; margin-top: 10px;">
+                © 2027 Mon p'tit programme 2027
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('navbar-links');
+            menu.classList.toggle('active');
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

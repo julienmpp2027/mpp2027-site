@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Simulateur Retraite - MPP 2027{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+    
+    <h1 style="text-align: center; color: var(--couleur-principale); margin-bottom: 40px;">
+        <i class="fas fa-calculator"></i> Simulateur Retraite Universelle
+    </h1>
+
+    <div class="article-layout" style="grid-template-columns: 1fr 1fr;">
+        
+        <div class="card-module" style="display: block; padding: 30px;">
+            <h3 style="margin-top: 0; border-bottom: 2px solid var(--couleur-tertiaire); padding-bottom: 10px;">Vos Paramètres</h3>
+            
+            <div class="form-group">
+                <label>Salaire Net Mensuel Moyen (€)</label>
+                <input type="number" id="salaire" value="2000" step="50">
+                <small class="help-text">Moyenne estimée de carrière.</small>
+            </div>
+
+            <div class="form-group">
+                <label>Durée Travaillée (Années)</label>
+                <input type="number" id="annees" value="43" step="1">
+            </div>
+
+            <div class="form-group">
+                <label>Nombre d'enfants</label>
+                <input type="number" id="enfants" value="2">
+                <small class="help-text">Bonus : -6 mois de diviseur par enfant.</small>
+            </div>
+
+            <div class="form-group">
+                <label>Pénibilité reconnue (Années)</label>
+                <input type="number" id="penibilite" value="0">
+                <small class="help-text">Années soustraites à votre espérance de vie théorique.</small>
+            </div>
+
+            <div class="form-group">
+                <label>Âge de départ souhaité</label>
+                <input type="range" id="age_depart" min="60" max="75" value="64" oninput="this.nextElementSibling.value = this.value">
+                <output style="font-weight: bold; font-size: 1.2em; color: var(--couleur-principale);">64</output> ans
+            </div>
+        </div>
+
+        <div class="card-module blue-gradient" style="display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 40px;">
+            
+            <h4 style="color: rgba(255,255,255,0.8); text-transform: uppercase; margin: 0;">Pension Estimée</h4>
+            <div id="res-total" style="font-size: 4em; font-weight: 800; line-height: 1.1; margin: 10px 0;">
+                --- €
+            </div>
+            <p style="font-size: 1.2em; margin-bottom: 30px;">Net / mois</p>
+
+            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; text-align: left; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span>Pension Mathématique :</span>
+                    <strong id="res-pension-base">--- €</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; color: #4ade80;">
+                    <span>+ RDC Retraité :</span>
+                    <strong id="res-rdc">+ 150 €</strong>
+                </div>
+            </div>
+
+            <div style="font-size: 0.9em; opacity: 0.8; margin-top: 10px;">
+                Capital Points : <strong id="res-capital">---</strong> pts<br>
+                Diviseur Démographique : <strong id="res-diviseur">---</strong>
+            </div>
+
+            <div id="alert-minima" style="display: none; background: #eab308; color: black; padding: 10px; margin-top: 20px; border-radius: 5px; font-weight: bold;">
+                <i class="fas fa-info-circle"></i> Minimum garanti activé (Départ > 67 ans)
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{{ config|json_script:"config-data" }}
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/calcul_retraite.js' %}"></script>
+{% endblock %}
